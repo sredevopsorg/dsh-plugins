@@ -1,6 +1,6 @@
 {
   "name": "@sredevopsorg/dsh-video-explainer",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Video Explainer for DeepSeek Harness: turn a topic, doc, codebase, or URL into a ~1-minute explainer video in Motion, Illustrated, or 3D style, with a frame-pinned review page.",
   "license": "MIT",
   "repository": {
@@ -50,7 +50,7 @@
     "skill"
   ],
   "engines": {
-    "dsh": "^0.2.1-rc.2"
+    "dsh": "^0.3.0-rc.1"
   },
   "dsh": {
     "manifestVersion": 1,

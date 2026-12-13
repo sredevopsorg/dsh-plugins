@@ -74,7 +74,7 @@ dsh plugin --profile web add ./plugins/subagent-opencode
 Or from a pinned release tag:
 
 ```bash
-dsh plugin --profile web add "github:sredevopsorg/dsh-plugins#subagent-opencode-v0.4.0&path:/plugins/subagent-opencode"
+dsh plugin --profile web add "github:sredevopsorg/dsh-plugins#subagent-opencode-v0.5.0&path:/plugins/subagent-opencode"
 ```
 
 Restart DSH afterwards; the provider and tool are composed at startup.
@@ -352,6 +352,19 @@ Both are one-shot: the child cannot receive follow-up messages.
 | The child reports it could not write files | `permission: session` and the session has approval prompts disabled, or `permission: reject` | Switch the session to `ask`, or set `permission: allow` deliberately |
 
 ## Release notes
+
+### 0.5.0
+
+- **DSH 0.3 support.** `engines.dsh` is now `^0.3.0-rc.1`; DSH 0.2.x is no
+  longer accepted, because this release is built against the Cordis 4.2 API.
+- **`permission: session` follows the session again.** DSH's subagent start
+  request carries the spawning Agent as `parent`, not `agent`/`session`, so the
+  policy lookup found no session and fell back to `ask` — turning a `never`
+  session's child into `allow`. The lookup now reads `request.parent.session`
+  and keeps the older shapes as fallbacks.
+- **Settings route fixed on Cordis 4.2.** Reading `ctx.root` throws now and
+  silently prevented the Web settings route from mounting; it reaches the root
+  context through `Context.root` (`Symbol.for('cordis.root')`) instead.
 
 ### 0.4.0
 

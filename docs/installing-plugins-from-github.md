@@ -23,15 +23,15 @@ github:sredevopsorg/dsh-plugins#<plugin-directory>-v<version>&path:/plugins/<plu
 ```
 
 - `github:` selects the GitHub shorthand.
-- `<plugin-directory>-v<version>` is the release tag, e.g. `code-editor-v0.2.0`.
+- `<plugin-directory>-v<version>` is the release tag, e.g. `code-editor-v0.3.0`.
 - `&path:/plugins/<plugin-directory>` tells pnpm to pack only that package from
   the monorepo (supported since pnpm 9).
 - Quote the whole spec: the shell must not interpret `&`.
 
 ## Requirements
 
-- **DSH `^0.2.1-rc.2`** — the `engines.dsh` gate in every package. CI, release,
-  and versioning install and verify `@deepseek-ai/dsh@0.2.2-rc.1`; DSH's gate is
+- **DSH `^0.3.0-rc.1`** — the `engines.dsh` gate in every package. CI, release,
+  and versioning install and verify `@deepseek-ai/dsh@0.3.0-rc.1`; DSH's gate is
   prerelease-inclusive, so the pinned release satisfies the range. The Discover
   flow additionally needs the experimental **Custom plugin indexes** bundle
   enabled in the Web profile.
@@ -47,9 +47,9 @@ github:sredevopsorg/dsh-plugins#<plugin-directory>-v<version>&path:/plugins/<plu
 
 | Plugin | Tag | Command |
 |---|---|---|
-| `code-editor` | `code-editor-v0.2.0` | `dsh plugin --profile web add "github:sredevopsorg/dsh-plugins#code-editor-v0.2.0&path:/plugins/code-editor"` |
-| `skills` | `skills-v0.3.0` | `dsh plugin --profile web add "github:sredevopsorg/dsh-plugins#skills-v0.3.0&path:/plugins/skills"` |
-| `subagent-opencode` | `subagent-opencode-v0.3.0` | `dsh plugin --profile web add "github:sredevopsorg/dsh-plugins#subagent-opencode-v0.3.0&path:/plugins/subagent-opencode"` |
+| `code-editor` | `code-editor-v0.3.0` | `dsh plugin --profile web add "github:sredevopsorg/dsh-plugins#code-editor-v0.3.0&path:/plugins/code-editor"` |
+| `skills` | `skills-v0.4.0` | `dsh plugin --profile web add "github:sredevopsorg/dsh-plugins#skills-v0.4.0&path:/plugins/skills"` |
+| `subagent-opencode` | `subagent-opencode-v0.5.0` | `dsh plugin --profile web add "github:sredevopsorg/dsh-plugins#subagent-opencode-v0.5.0&path:/plugins/subagent-opencode"` |
 
 Replace `web` with the profile you use. The tag is immutable: a new release gets
 a new tag and a new version, so an install command always reproduces the same
@@ -61,14 +61,14 @@ If your environment does not accept the `github:` shorthand, spell out the Git
 URL — pnpm treats both forms as the same dependency:
 
 ```bash
-dsh plugin --profile web add "git+https://github.com/sredevopsorg/dsh-plugins.git#code-editor-v0.2.0&path:/plugins/code-editor"
+dsh plugin --profile web add "git+https://github.com/sredevopsorg/dsh-plugins.git#code-editor-v0.3.0&path:/plugins/code-editor"
 ```
 
 ### Other refs
 
 | Ref | Example fragment | Use |
 |---|---|---|
-| Release tag | `#code-editor-v0.2.0&path:/plugins/code-editor` | Reproducible install (recommended) |
+| Release tag | `#code-editor-v0.3.0&path:/plugins/code-editor` | Reproducible install (recommended) |
 | Commit | `#<40-hex-commit>&path:/plugins/code-editor` | Reproducible install before a tag exists |
 | Branch | `#main&path:/plugins/code-editor` | Latest unreleased code; may change without notice |
 
@@ -81,7 +81,7 @@ In a Web session, `plugin_manager` with `install_bundle`:
 ```json
 {
   "action": "install_bundle",
-  "target": "github:sredevopsorg/dsh-plugins#code-editor-v0.2.0&path:/plugins/code-editor"
+  "target": "github:sredevopsorg/dsh-plugins#code-editor-v0.3.0&path:/plugins/code-editor"
 }
 ```
 
@@ -108,7 +108,7 @@ See the plugin README for its full verification checklist.
 Install the newer tag over the existing package:
 
 ```bash
-dsh plugin --profile web add "github:sredevopsorg/dsh-plugins#code-editor-v0.2.0&path:/plugins/code-editor"
+dsh plugin --profile web add "github:sredevopsorg/dsh-plugins#code-editor-v0.3.0&path:/plugins/code-editor"
 ```
 
 If the bundle is running and cannot be replaced in place, DSH reports
@@ -144,7 +144,7 @@ Release tags are created automatically when a version bump merges to `main`:
 <plugin-directory>-v<package-version>
 ```
 
-Examples: `code-editor-v0.2.0`, `skills-v0.3.0`, `subagent-opencode-v0.4.0`.
+Examples: `code-editor-v0.3.0`, `skills-v0.4.0`, `subagent-opencode-v0.5.0`.
 
 [`.github/workflows/version-plugins.yml`](../.github/workflows/version-plugins.yml)
 runs on every push to `main`, tags each plugin whose `<dir>-v<version>` tag does

@@ -1,6 +1,6 @@
 {
   "name": "@sredevopsorg/dsh-peak-rate-footer",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "A slim Web GUI footer showing whether DeepSeek API usage is billed at peak or off-peak rates, with a configurable local clock.",
   "license": "MIT",
   "repository": {
@@ -47,7 +47,7 @@
     "web"
   ],
   "engines": {
-    "dsh": "^0.2.1-rc.2"
+    "dsh": "^0.3.0-rc.1"
   },
   "dsh": {
     "manifestVersion": 1,

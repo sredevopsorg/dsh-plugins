@@ -32,7 +32,7 @@ Requires a DSH Web profile with the built-in right Sidebar. From the pinned
 release:
 
 ```bash
-dsh plugin --profile web add "github:sredevopsorg/dsh-plugins#code-editor-v0.2.0&path:/plugins/code-editor"
+dsh plugin --profile web add "github:sredevopsorg/dsh-plugins#code-editor-v0.3.0&path:/plugins/code-editor"
 ```
 
 Or from a local checkout:

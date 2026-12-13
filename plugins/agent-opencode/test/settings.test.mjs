@@ -302,7 +302,7 @@ test('registerSettingsRoute reference counts one route per Web server', () => {
       assert.deepEqual(services, ['webServer', 'connection'])
       const cleanups = []
       callback({
-        root: {},
+        [Symbol.for('cordis.root')]: {},
         webServer,
         effect(fn) { cleanups.push(fn()) },
       })
@@ -324,6 +324,31 @@ test('registerSettingsRoute reference counts one route per Web server', () => {
   assert.equal(disposed, 2)
 })
 
+test('registerSettingsRoute reaches the root context through the Cordis 4.2 symbol', () => {
+  // Cordis 4.2.0 removed the `root` accessor and throws when a plugin reads it
+  // (DSH v0.2.2-rc.2). The route must be mounted without touching `scope.root`,
+  // and the handler must receive the root context rather than the injected scope.
+  const handlers = []
+  const webServer = {
+    register(route) {
+      handlers.push(route.handler)
+      return () => {}
+    },
+  }
+  const rootContext = { marker: 'root' }
+  const scope = { webServer, effect(fn) { fn() } }
+  Object.defineProperty(scope, 'root', {
+    get() { throw new Error('cannot get property "root" without inject') },
+  })
+  scope[Symbol.for('cordis.root')] = rootContext
+
+  assert.doesNotThrow(() => {
+    registerSettingsRoute({ inject: (_services, callback) => callback(scope) })
+  })
+  assert.equal(handlers.length, 1)
+  assert.equal(typeof handlers[0], 'function')
+})
+
 test('registerSettingsRoute tolerates a host without inject or a Web server', () => {
   assert.doesNotThrow(() => registerSettingsRoute(undefined))
   assert.doesNotThrow(() => registerSettingsRoute({}))
@@ -331,7 +356,7 @@ test('registerSettingsRoute tolerates a host without inject or a Web server', ()
     inject(_services, callback) {
       let cleanups = []
       callback({
-        root: {},
+        [Symbol.for('cordis.root')]: {},
         webServer: undefined,
         effect(fn) { cleanups.push(fn()) },
       })

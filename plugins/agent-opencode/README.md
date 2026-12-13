@@ -49,7 +49,7 @@ dsh plugin --profile web add ./plugins/agent-opencode
 Or from a pinned release tag:
 
 ```bash
-dsh plugin --profile web add "github:sredevopsorg/dsh-plugins#agent-opencode-v0.4.0&path:/plugins/agent-opencode"
+dsh plugin --profile web add "github:sredevopsorg/dsh-plugins#agent-opencode-v0.5.0&path:/plugins/agent-opencode"
 ```
 
 Restart DSH afterwards. Installing declares the preset; it does not change any
@@ -279,6 +279,17 @@ other: the only contract between them is the provider name `opencode-preset` and
 the `subagent_opencode` tool a preset child binds.
 
 ## Release notes
+
+### 0.5.0
+
+- **DSH 0.3 support.** `engines.dsh` is now `^0.3.0-rc.1`; DSH 0.2.x is no
+  longer accepted, because this release is built against the Cordis 4.2 API.
+- **Settings route fixed on Cordis 4.2.** `ctx.root` is gone (DSH upgrade guide
+  `v0.2.2-rc.2/cordis-root-and-intercept-metadata`) and reading it throws, which
+  silently prevented the Web settings route from mounting. The route now reaches
+  the root context through `Context.root`, i.e. the globally registered
+  `Symbol.for('cordis.root')`. The preset and the auto-continue watcher were
+  unaffected.
 
 ### 0.4.0
 

@@ -40,7 +40,7 @@ test("the manifest follows the repository packaging contract", () => {
   assert.equal(manifest.type, "module");
   assert.equal(manifest.dsh.manifestVersion, 1);
   assert.equal(manifest.dsh.bundle.patch, "./cordis.patch.yml");
-  assert.equal(manifest.engines.dsh, "^0.2.1-rc.2");
+  assert.equal(manifest.engines.dsh, "^0.3.0-rc.1");
   assert.deepEqual(Object.keys(manifest.repository).sort(), ["directory", "type", "url"]);
   assert.equal(manifest.repository.directory, "plugins/sredevops-writer");
   for (const entry of ["index.js", "cordis.patch.yml", "README.md", "icon.svg", "locale/*.json", "skills"]) {

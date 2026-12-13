@@ -16,7 +16,7 @@ const patch = readFileSync(path.join(PACKAGE_DIR, 'cordis.patch.yml'), 'utf8')
 
 test('the package manifest follows the repository plugin contract', () => {
   assert.equal(manifest.name, '@sredevopsorg/dsh-agent-opencode')
-  assert.equal(manifest.version, '0.4.0')
+  assert.equal(manifest.version, '0.5.0')
   assert.equal(manifest.private, undefined)
   assert.equal(manifest.license, 'MIT')
   assert.equal(manifest.type, 'module')

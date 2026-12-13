@@ -34,12 +34,18 @@ export const POLICY_SOURCES = Object.freeze(['session', 'default', 'fallback'])
 
 /**
  * Read the delegating session from a start request without assuming its shape.
+ *
+ * DSH's `SubagentStartRequest` carries the spawning Agent as `parent`
+ * (`@deepseek-ai/dsh-subagent` types since the 0.2.3 line); reaching the
+ * session through it is what keeps `permission: session` following the
+ * delegating session's approval policy. The older `agent` and bare `session`
+ * shapes stay readable so the module keeps working against an earlier seam.
  * @param {object} request - subagent start request.
  * @returns {object | undefined} the parent session, when the seam supplied one.
  */
 export function sessionOf(request) {
-  const agent = request?.agent
-  if (agent !== null && typeof agent === 'object') {
+  for (const agent of [request?.parent, request?.agent]) {
+    if (agent === null || typeof agent !== 'object') continue
     const session = agent.session
     if (session !== null && typeof session === 'object') return session
   }

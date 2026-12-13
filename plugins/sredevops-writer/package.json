@@ -1,6 +1,6 @@
 {
   "name": "@sredevopsorg/dsh-sredevops-writer",
-  "version": "0.1.1",
+  "version": "0.2.0",
   "description": "Editorial agent preset for sredevops.org: a senior SRE/DevOps voice that drafts, refines, and translates Ghost-ready articles in English and Chilean Spanish.",
   "license": "MIT",
   "repository": {
@@ -50,7 +50,7 @@
     "translation"
   ],
   "engines": {
-    "dsh": "^0.2.1-rc.2"
+    "dsh": "^0.3.0-rc.1"
   },
   "dsh": {
     "manifestVersion": 1,
