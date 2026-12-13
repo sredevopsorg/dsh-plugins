@@ -1,6 +1,6 @@
 {
   "name": "@sredevopsorg/dsh-subagent-opencode",
-  "version": "0.5.0",
+  "version": "0.5.1",
   "description": "OpenCode CLI subagent provider: delegate a one-shot task to `opencode acp`, with a session-following permission policy, opt-in enforcement and relay of the required OpenCode configurations, and an opt-in local install of the OpenCode CLI. A Web settings page edits the provider without touching YAML.",
   "license": "MIT",
   "repository": {

@@ -49,7 +49,7 @@ github:sredevopsorg/dsh-plugins#<plugin-directory>-v<version>&path:/plugins/<plu
 |---|---|---|
 | `code-editor` | `code-editor-v0.3.0` | `dsh plugin --profile web add "github:sredevopsorg/dsh-plugins#code-editor-v0.3.0&path:/plugins/code-editor"` |
 | `skills` | `skills-v0.4.0` | `dsh plugin --profile web add "github:sredevopsorg/dsh-plugins#skills-v0.4.0&path:/plugins/skills"` |
-| `subagent-opencode` | `subagent-opencode-v0.5.0` | `dsh plugin --profile web add "github:sredevopsorg/dsh-plugins#subagent-opencode-v0.5.0&path:/plugins/subagent-opencode"` |
+| `subagent-opencode` | `subagent-opencode-v0.5.1` | `dsh plugin --profile web add "github:sredevopsorg/dsh-plugins#subagent-opencode-v0.5.1&path:/plugins/subagent-opencode"` |
 
 Replace `web` with the profile you use. The tag is immutable: a new release gets
 a new tag and a new version, so an install command always reproduces the same
@@ -144,7 +144,7 @@ Release tags are created automatically when a version bump merges to `main`:
 <plugin-directory>-v<package-version>
 ```
 
-Examples: `code-editor-v0.3.0`, `skills-v0.4.0`, `subagent-opencode-v0.5.0`.
+Examples: `code-editor-v0.3.0`, `skills-v0.4.0`, `subagent-opencode-v0.5.1`.
 
 [`.github/workflows/version-plugins.yml`](../.github/workflows/version-plugins.yml)
 runs on every push to `main`, tags each plugin whose `<dir>-v<version>` tag does

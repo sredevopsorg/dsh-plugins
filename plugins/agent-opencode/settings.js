@@ -359,7 +359,16 @@ function findEntry(editor) {
 }
 
 /**
- * Require the authenticated browser peer, mirroring the code editor gateway.
+ * Require an authenticated owner browser page.
+ *
+ * DSH 0.2.2 authenticated every browser through one shared in-process Peer, so
+ * comparing `admission.peer` with `connection.browserPeer` identified a page.
+ * From 0.2.3 on, the Token provider gives each browser login its own Peer and
+ * `browserPeer` is reserved for trusted in-process callers, so that comparison
+ * refuses every real browser. A page is an owner Peer that may answer forwarded
+ * events (`interactions: 'answer'`); an API Peer opened through `/connect` is an
+ * owner Peer with `interactions: 'none'`, and LiveShare viewers are non-owner.
+ *
  * @param {object} ctx - root context carrying `connection`.
  * @param {import('node:http').IncomingMessage} req - request.
  * @returns {{status: number, body: object} | undefined} rejection, or undefined when admitted.
@@ -381,7 +390,8 @@ function authenticate(ctx, req) {
       body: { ok: false, code: 'unauthenticated', message: 'The browser request was not admitted.' },
     }
   }
-  if (connection.browserPeer === undefined || admission?.peer !== connection.browserPeer) {
+  const peer = admission?.peer
+  if (peer === undefined || peer.principal?.kind !== 'owner' || peer.interactions !== 'answer') {
     return { status: 403, body: { ok: false, code: 'browser-only', message: 'This endpoint accepts authenticated browser requests only.' } }
   }
   return undefined

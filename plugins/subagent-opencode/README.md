@@ -74,7 +74,7 @@ dsh plugin --profile web add ./plugins/subagent-opencode
 Or from a pinned release tag:
 
 ```bash
-dsh plugin --profile web add "github:sredevopsorg/dsh-plugins#subagent-opencode-v0.5.0&path:/plugins/subagent-opencode"
+dsh plugin --profile web add "github:sredevopsorg/dsh-plugins#subagent-opencode-v0.5.1&path:/plugins/subagent-opencode"
 ```
 
 Restart DSH afterwards; the provider and tool are composed at startup.
@@ -352,6 +352,19 @@ Both are one-shot: the child cannot receive follow-up messages.
 | The child reports it could not write files | `permission: session` and the session has approval prompts disabled, or `permission: reject` | Switch the session to `ask`, or set `permission: allow` deliberately |
 
 ## Release notes
+
+### 0.5.1
+
+- **Settings page works on DSH 0.3 again.** DSH 0.2.2 admitted every browser
+  under one shared in-process `connection.browserPeer`; from 0.2.3 on the Token
+  provider gives each browser login its own Peer and reserves `browserPeer` for
+  trusted in-process callers. The settings route compared the admitted Peer
+  against `browserPeer`, so every real browser got `403 browser-only` — the page
+  showed *"This browser is not authorized to change plugin settings."* The route
+  now requires an owner Peer that may answer forwarded events
+  (`peer.principal.kind === 'owner'` and `peer.interactions === 'answer'`), which
+  accepts a browser page and still refuses an API Peer from `/connect` and any
+  non-owner viewer.
 
 ### 0.5.0
 

@@ -70,11 +70,14 @@ function makeEditor(options = {}) {
 
 /** Build a root context serving one editor and an admitted browser peer. */
 function makeContext(editor, options = {}) {
-  const browserPeer = options.browserPeer ?? { principal: { kind: 'owner' } }
+  // DSH keeps the trusted in-process Peer apart from every network login, even
+  // though both are owner Peers: the fake must not hand the same object back.
+  const browserPeer = options.browserPeer ?? { id: 'in-process', principal: { kind: 'owner' }, interactions: 'answer' }
+  const admittedPeer = options.admittedPeer ?? { id: 'browser-login', principal: { kind: 'owner' }, interactions: 'answer' }
   const connection = {
     browserPeer,
     admit() {
-      return options.admission ?? { peer: options.admittedPeer ?? browserPeer }
+      return options.admission ?? { peer: admittedPeer }
     },
   }
   return {
@@ -228,11 +231,39 @@ test('the editor and connection services are required', async () => {
   assert.equal(missingConnection.json.code, 'unavailable')
 })
 
-test('an unauthenticated or non-browser peer is rejected', async () => {
+test('an unauthenticated peer is rejected', async () => {
   const rejected = await call(makeContext(makeEditor(), { admission: { rejection: 401 } }), makeRequest())
   assert.equal(rejected.response.statusCode, 401)
-  const other = await call(makeContext(makeEditor(), { admittedPeer: { principal: { kind: 'api' } } }), makeRequest())
-  assert.equal(other.response.statusCode, 403)
+})
+
+test('a per-login owner browser peer is accepted', async () => {
+  const ctx = makeContext(makeEditor(), {
+    admittedPeer: { id: 'browser-login', principal: { kind: 'owner' }, interactions: 'answer' },
+  })
+  const { response, json } = await call(ctx, makeRequest())
+  assert.equal(response.statusCode, 200)
+  assert.equal(json.ok, true)
+  assert.deepEqual(json.values, toValues(INHERITED))
+})
+
+test('API and non-owner peers are refused', async () => {
+  const editor = makeEditor()
+  const api = await call(makeContext(editor, {
+    admittedPeer: { id: 'api', principal: { kind: 'owner' }, interactions: 'none' },
+  }), makeRequest())
+  assert.equal(api.response.statusCode, 403)
+  assert.equal(api.json.code, 'browser-only')
+
+  const viewer = await call(makeContext(editor, {
+    admittedPeer: { id: 'viewer', principal: { kind: 'viewer' }, interactions: 'answer' },
+  }), makeRequest())
+  assert.equal(viewer.response.statusCode, 403)
+  assert.equal(viewer.json.code, 'browser-only')
+
+  const missing = await call(makeContext(editor, { admission: {} }), makeRequest())
+  assert.equal(missing.response.statusCode, 403)
+  assert.equal(missing.json.code, 'browser-only')
+  assert.equal(editor.writes.length, 0)
 })
 
 test('unknown paths, methods, media types, and oversized bodies are refused', async () => {
