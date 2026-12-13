@@ -33,6 +33,19 @@
       },
       "versions": [
         {
+          "version": "0.5.0",
+          "publishTimestamp": 1797129548,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/sredevopsorg/dsh-plugins",
+            "commit": "216f0eeffd332cc565ebe22f825e11a0ae912232",
+            "path": "plugins/agent-opencode"
+          },
+          "engines": {
+            "dsh": "^0.3.0-rc.1"
+          }
+        },
+        {
           "version": "0.4.0",
           "publishTimestamp": 1795278669,
           "source": {
@@ -109,6 +122,19 @@
       },
       "versions": [
         {
+          "version": "0.3.0",
+          "publishTimestamp": 1797129548,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/sredevopsorg/dsh-plugins",
+            "commit": "216f0eeffd332cc565ebe22f825e11a0ae912232",
+            "path": "plugins/code-editor"
+          },
+          "engines": {
+            "dsh": "^0.3.0-rc.1"
+          }
+        },
+        {
           "version": "0.2.0",
           "publishTimestamp": 1795757434,
           "source": {
@@ -163,6 +189,19 @@
       },
       "versions": [
         {
+          "version": "0.2.0",
+          "publishTimestamp": 1797129548,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/sredevopsorg/dsh-plugins",
+            "commit": "216f0eeffd332cc565ebe22f825e11a0ae912232",
+            "path": "plugins/peak-rate-footer"
+          },
+          "engines": {
+            "dsh": "^0.3.0-rc.1"
+          }
+        },
+        {
           "version": "0.1.0",
           "publishTimestamp": 1794178557,
           "source": {
@@ -207,6 +246,19 @@
         ]
       },
       "versions": [
+        {
+          "version": "0.4.0",
+          "publishTimestamp": 1797129548,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/sredevopsorg/dsh-plugins",
+            "commit": "216f0eeffd332cc565ebe22f825e11a0ae912232",
+            "path": "plugins/skills"
+          },
+          "engines": {
+            "dsh": "^0.3.0-rc.1"
+          }
+        },
         {
           "version": "0.3.0",
           "publishTimestamp": 1795757434,
@@ -276,6 +328,19 @@
       },
       "versions": [
         {
+          "version": "0.2.0",
+          "publishTimestamp": 1797129548,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/sredevopsorg/dsh-plugins",
+            "commit": "216f0eeffd332cc565ebe22f825e11a0ae912232",
+            "path": "plugins/sredevops-writer"
+          },
+          "engines": {
+            "dsh": "^0.3.0-rc.1"
+          }
+        },
+        {
           "version": "0.1.1",
           "publishTimestamp": 1794545503,
           "source": {
@@ -328,6 +393,19 @@
         ]
       },
       "versions": [
+        {
+          "version": "0.5.0",
+          "publishTimestamp": 1797129548,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/sredevopsorg/dsh-plugins",
+            "commit": "216f0eeffd332cc565ebe22f825e11a0ae912232",
+            "path": "plugins/subagent-opencode"
+          },
+          "engines": {
+            "dsh": "^0.3.0-rc.1"
+          }
+        },
         {
           "version": "0.4.0",
           "publishTimestamp": 1795278669,
@@ -422,6 +500,19 @@
         ]
       },
       "versions": [
+        {
+          "version": "0.2.0",
+          "publishTimestamp": 1797129548,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/sredevopsorg/dsh-plugins",
+            "commit": "216f0eeffd332cc565ebe22f825e11a0ae912232",
+            "path": "plugins/video-explainer"
+          },
+          "engines": {
+            "dsh": "^0.3.0-rc.1"
+          }
+        },
         {
           "version": "0.1.0",
           "publishTimestamp": 1795674397,
