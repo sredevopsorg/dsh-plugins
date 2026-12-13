@@ -49,7 +49,7 @@ dsh plugin --profile web add ./plugins/agent-opencode
 Or from a pinned release tag:
 
 ```bash
-dsh plugin --profile web add "github:sredevopsorg/dsh-plugins#agent-opencode-v0.5.0&path:/plugins/agent-opencode"
+dsh plugin --profile web add "github:sredevopsorg/dsh-plugins#agent-opencode-v0.5.1&path:/plugins/agent-opencode"
 ```
 
 Restart DSH afterwards. Installing declares the preset; it does not change any
@@ -279,6 +279,19 @@ other: the only contract between them is the provider name `opencode-preset` and
 the `subagent_opencode` tool a preset child binds.
 
 ## Release notes
+
+### 0.5.1
+
+- **Settings page works on DSH 0.3 again.** DSH 0.2.2 admitted every browser
+  under one shared in-process `connection.browserPeer`; from 0.2.3 on the Token
+  provider gives each browser login its own Peer and reserves `browserPeer` for
+  trusted in-process callers. The settings route compared the admitted Peer
+  against `browserPeer`, so every real browser got `403 browser-only` — the page
+  showed *"This browser is not authorized to change plugin settings."* The route
+  now requires an owner Peer that may answer forwarded events
+  (`peer.principal.kind === 'owner'` and `peer.interactions === 'answer'`), which
+  accepts a browser page and still refuses an API Peer from `/connect` and any
+  non-owner viewer.
 
 ### 0.5.0
 
