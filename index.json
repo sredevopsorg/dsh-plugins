@@ -33,6 +33,19 @@
       },
       "versions": [
         {
+          "version": "0.5.1",
+          "publishTimestamp": 1797148520,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/sredevopsorg/dsh-plugins",
+            "commit": "e3de4ceb489ab475c62b824ffb212da4a7a5e162",
+            "path": "plugins/agent-opencode"
+          },
+          "engines": {
+            "dsh": "^0.3.0-rc.1"
+          }
+        },
+        {
           "version": "0.5.0",
           "publishTimestamp": 1797129548,
           "source": {
@@ -393,6 +406,19 @@
         ]
       },
       "versions": [
+        {
+          "version": "0.5.1",
+          "publishTimestamp": 1797148520,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/sredevopsorg/dsh-plugins",
+            "commit": "e3de4ceb489ab475c62b824ffb212da4a7a5e162",
+            "path": "plugins/subagent-opencode"
+          },
+          "engines": {
+            "dsh": "^0.3.0-rc.1"
+          }
+        },
         {
           "version": "0.5.0",
           "publishTimestamp": 1797129548,
