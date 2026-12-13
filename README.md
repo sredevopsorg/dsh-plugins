@@ -14,7 +14,6 @@ Each directory under [`plugins/`](plugins/) is a self-contained Cordis plugin pa
 | [`skills`](plugins/skills/README.md) | bundle + 10 skills | Packaged skill provider serving 10 agent skills |
 | [`sredevops-writer`](plugins/sredevops-writer/README.md) | bundle + agent preset | Editorial agent preset for sredevops.org |
 | [`subagent-opencode`](plugins/subagent-opencode/README.md) | bundle + subagent provider | Delegates one-shot tasks to OpenCode over ACP |
-| [`superagent`](plugins/superagent/README.md) | bundle + web panel | Proactive agent that runs GitHub tickets in DSH sessions |
 | [`video-explainer`](plugins/video-explainer/README.md) | bundle + skill + agent preset | Turns a topic, doc, codebase, or URL into a ~1-minute explainer video (Motion, Illustrated, or 3D) |
 
 ### OpenCode bundles
@@ -72,7 +71,6 @@ dsh plugin --profile web add "github:sredevopsorg/dsh-plugins#peak-rate-footer-v
 dsh plugin --profile web add "github:sredevopsorg/dsh-plugins#skills-v0.3.0&path:/plugins/skills"
 dsh plugin --profile web add "github:sredevopsorg/dsh-plugins#sredevops-writer-v0.1.1&path:/plugins/sredevops-writer"
 dsh plugin --profile web add "github:sredevopsorg/dsh-plugins#subagent-opencode-v0.4.0&path:/plugins/subagent-opencode"
-dsh plugin --profile web add "github:sredevopsorg/dsh-plugins#superagent-v0.1.2&path:/plugins/superagent"
 dsh plugin --profile web add "github:sredevopsorg/dsh-plugins#video-explainer-v0.1.0&path:/plugins/video-explainer"
 ```
 
@@ -94,7 +92,6 @@ plugins/
 ├── skills/
 ├── sredevops-writer/
 ├── subagent-opencode/
-├── superagent/
 └── video-explainer/
 ```
 
