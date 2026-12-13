@@ -37,7 +37,7 @@ test('the package declares the repository packaging contract', () => {
   assert.equal(manifest.type, 'module')
   assert.equal(manifest.license, 'MIT')
   assert.equal(manifest.private, undefined)
-  assert.equal(manifest.engines.dsh, '^0.2.1-rc.2')
+  assert.equal(manifest.engines.dsh, '^0.3.0-rc.1')
   assert.equal(manifest.dsh.manifestVersion, 1)
   assert.equal(manifest.dsh.bundle.patch, './cordis.patch.yml')
   assert.equal(manifest.repository.type, 'git')

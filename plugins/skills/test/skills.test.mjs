@@ -38,7 +38,7 @@ test("the plugin is a bundled skill provider with the repo packaging contract", 
   assert.match(manifest.version, /^\d+\.\d+\.\d+$/);
   assert.equal(manifest.dsh.manifestVersion, 1);
   assert.equal(manifest.dsh.bundle.patch, "./cordis.patch.yml");
-  assert.equal(manifest.engines.dsh, "^0.2.1-rc.2");
+  assert.equal(manifest.engines.dsh, "^0.3.0-rc.1");
   for (const entry of ["index.js", "README.md", "cordis.patch.yml", "icon.svg", "locale/*.json", "skills"]) {
     assert.ok(manifest.files.includes(entry), `files must ship ${entry}`);
   }

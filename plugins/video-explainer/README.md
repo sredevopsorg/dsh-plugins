@@ -15,7 +15,7 @@ From this repository, pinned to the release tag (the tag is immutable, so the co
 reproduces the same package contents):
 
 ```sh
-dsh plugin --profile web add "github:sredevopsorg/dsh-plugins#video-explainer-v0.1.0&path:/plugins/video-explainer"
+dsh plugin --profile web add "github:sredevopsorg/dsh-plugins#video-explainer-v0.2.0&path:/plugins/video-explainer"
 ```
 
 Quote the spec so the shell does not interpret `&`. Replace `web` with your profile. Restart

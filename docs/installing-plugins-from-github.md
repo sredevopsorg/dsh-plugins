@@ -2,9 +2,7 @@
 
 This repository is a monorepo: each plugin under [`plugins/`](../plugins/) is a
 self-contained DSH bundle. No package runs a build or install lifecycle script when
-pnpm fetches it: runtime dependencies (if any) are declared in `package.json` and any
-build output is committed. In particular, the forked `plugins/superagent` keeps its
-TypeScript toolchain for development, but a Git install uses the committed `lib/`.
+pnpm fetches it, and every plugin is plain JavaScript with no runtime dependencies.
 The packages are not published to npm, so they install straight from this GitHub
 repository with pnpm's Git **subdirectory** support.
 
@@ -25,36 +23,33 @@ github:sredevopsorg/dsh-plugins#<plugin-directory>-v<version>&path:/plugins/<plu
 ```
 
 - `github:` selects the GitHub shorthand.
-- `<plugin-directory>-v<version>` is the release tag, e.g. `code-editor-v0.2.0`.
+- `<plugin-directory>-v<version>` is the release tag, e.g. `code-editor-v0.3.0`.
 - `&path:/plugins/<plugin-directory>` tells pnpm to pack only that package from
   the monorepo (supported since pnpm 9).
 - Quote the whole spec: the shell must not interpret `&`.
 
 ## Requirements
 
-- **DSH `^0.2.1-rc.2`** — the `engines.dsh` gate in every package. CI, release,
-  and versioning install and verify `@deepseek-ai/dsh@0.2.2-rc.1`; DSH's gate is
+- **DSH `^0.3.0-rc.1`** — the `engines.dsh` gate in every package. CI, release,
+  and versioning install and verify `@deepseek-ai/dsh@0.3.0-rc.1`; DSH's gate is
   prerelease-inclusive, so the pinned release satisfies the range. The Discover
   flow additionally needs the experimental **Custom plugin indexes** bundle
   enabled in the Web profile.
 - **Git** on `PATH` and network access to GitHub. DSH checks a GitHub address
   with `git ls-remote` before pnpm starts.
 - **pnpm 9 or newer**, which DSH invokes for `dsh plugin` operations. No build
-  script runs, so no `allowBuilds` approval is needed. `plugins/superagent`
-  also fetches its two runtime dependencies (`zod`, `proper-lockfile`) from the
-  npm registry.
-- **Node.js 22.19+ or 24+ and a Web profile** — only for `superagent`, whose
-  management panel and client bundle load in the Web UI; `code-editor` also
-  needs a Web profile with the built-in right Sidebar.
+  script runs and no package has runtime dependencies, so no `allowBuilds`
+  approval is needed.
+- **A Web profile** — `code-editor` needs the built-in right Sidebar; the OpenCode
+  bundles and `peak-rate-footer` render their settings page or footer in the Web UI.
 
 ## Pinned installs (recommended)
 
 | Plugin | Tag | Command |
 |---|---|---|
-| `code-editor` | `code-editor-v0.2.0` | `dsh plugin --profile web add "github:sredevopsorg/dsh-plugins#code-editor-v0.2.0&path:/plugins/code-editor"` |
-| `skills` | `skills-v0.3.0` | `dsh plugin --profile web add "github:sredevopsorg/dsh-plugins#skills-v0.3.0&path:/plugins/skills"` |
-| `superagent` | `superagent-v0.1.2` | `dsh plugin --profile web add "github:sredevopsorg/dsh-plugins#superagent-v0.1.2&path:/plugins/superagent"` |
-| `subagent-opencode` | `subagent-opencode-v0.3.0` | `dsh plugin --profile web add "github:sredevopsorg/dsh-plugins#subagent-opencode-v0.3.0&path:/plugins/subagent-opencode"` |
+| `code-editor` | `code-editor-v0.3.0` | `dsh plugin --profile web add "github:sredevopsorg/dsh-plugins#code-editor-v0.3.0&path:/plugins/code-editor"` |
+| `skills` | `skills-v0.4.0` | `dsh plugin --profile web add "github:sredevopsorg/dsh-plugins#skills-v0.4.0&path:/plugins/skills"` |
+| `subagent-opencode` | `subagent-opencode-v0.5.0` | `dsh plugin --profile web add "github:sredevopsorg/dsh-plugins#subagent-opencode-v0.5.0&path:/plugins/subagent-opencode"` |
 
 Replace `web` with the profile you use. The tag is immutable: a new release gets
 a new tag and a new version, so an install command always reproduces the same
@@ -66,14 +61,14 @@ If your environment does not accept the `github:` shorthand, spell out the Git
 URL — pnpm treats both forms as the same dependency:
 
 ```bash
-dsh plugin --profile web add "git+https://github.com/sredevopsorg/dsh-plugins.git#code-editor-v0.2.0&path:/plugins/code-editor"
+dsh plugin --profile web add "git+https://github.com/sredevopsorg/dsh-plugins.git#code-editor-v0.3.0&path:/plugins/code-editor"
 ```
 
 ### Other refs
 
 | Ref | Example fragment | Use |
 |---|---|---|
-| Release tag | `#code-editor-v0.2.0&path:/plugins/code-editor` | Reproducible install (recommended) |
+| Release tag | `#code-editor-v0.3.0&path:/plugins/code-editor` | Reproducible install (recommended) |
 | Commit | `#<40-hex-commit>&path:/plugins/code-editor` | Reproducible install before a tag exists |
 | Branch | `#main&path:/plugins/code-editor` | Latest unreleased code; may change without notice |
 
@@ -86,7 +81,7 @@ In a Web session, `plugin_manager` with `install_bundle`:
 ```json
 {
   "action": "install_bundle",
-  "target": "github:sredevopsorg/dsh-plugins#code-editor-v0.2.0&path:/plugins/code-editor"
+  "target": "github:sredevopsorg/dsh-plugins#code-editor-v0.3.0&path:/plugins/code-editor"
 }
 ```
 
@@ -98,14 +93,13 @@ default; on a profile without HMR, restart DSH before the new rows load.
 
 ```bash
 dsh plugin --profile web list
-dsh --profile web --dump-config | grep -E 'code-editor|skills|superagent'
+dsh --profile web --dump-config | grep -E 'code-editor|skills|subagent-opencode'
 ```
 
 Then in a new session, confirm the plugin's surface appears:
 
 - `code-editor` — the right Sidebar guide lists **Code editor** and opens a workspace file.
 - `skills` — every repository skill appears in the skill catalog (`/` lists them).
-- `superagent` — the **Superagent** sidebar entry opens its management panel.
 
 See the plugin README for its full verification checklist.
 
@@ -114,7 +108,7 @@ See the plugin README for its full verification checklist.
 Install the newer tag over the existing package:
 
 ```bash
-dsh plugin --profile web add "github:sredevopsorg/dsh-plugins#code-editor-v0.2.0&path:/plugins/code-editor"
+dsh plugin --profile web add "github:sredevopsorg/dsh-plugins#code-editor-v0.3.0&path:/plugins/code-editor"
 ```
 
 If the bundle is running and cannot be replaced in place, DSH reports
@@ -150,7 +144,7 @@ Release tags are created automatically when a version bump merges to `main`:
 <plugin-directory>-v<package-version>
 ```
 
-Examples: `code-editor-v0.2.0`, `skills-v0.3.0`, `superagent-v0.1.2`.
+Examples: `code-editor-v0.3.0`, `skills-v0.4.0`, `subagent-opencode-v0.5.0`.
 
 [`.github/workflows/version-plugins.yml`](../.github/workflows/version-plugins.yml)
 runs on every push to `main`, tags each plugin whose `<dir>-v<version>` tag does

@@ -44,7 +44,7 @@ plugins/sredevops-writer/
 Install the bundle from a pinned release tag:
 
 ```bash
-dsh plugin --profile web add "github:sredevopsorg/dsh-plugins#sredevops-writer-v0.1.1&path:/plugins/sredevops-writer"
+dsh plugin --profile web add "github:sredevopsorg/dsh-plugins#sredevops-writer-v0.2.0&path:/plugins/sredevops-writer"
 ```
 
 From a local checkout, while developing:

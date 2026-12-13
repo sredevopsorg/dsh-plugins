@@ -234,8 +234,8 @@ function validate(entry) {
  *
  * The skills plugin's own root is skipped (it is validated above). A different
  * plugin package may legitimately vendor its own `skills/` assets (for example
- * `plugins/superagent/skills/`, which ships inside that plugin's tarball), so
- * those subtrees are skipped too. Everywhere else — a top-level `skills/`,
+ * `plugins/video-explainer/skills/`, which ships inside that plugin's tarball),
+ * so those subtrees are skipped too. Everywhere else — a top-level `skills/`,
  * `docs/`, `src/`, and so on — a `SKILL.md` is a packaging error.
  */
 function findStraySkillFiles() {

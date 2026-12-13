@@ -30,7 +30,7 @@ the clock's time zone directly in the footer.
 From a pinned release:
 
 ```bash
-dsh plugin --profile web add "github:sredevopsorg/dsh-plugins#peak-rate-footer-v0.1.0&path:/plugins/peak-rate-footer"
+dsh plugin --profile web add "github:sredevopsorg/dsh-plugins#peak-rate-footer-v0.2.0&path:/plugins/peak-rate-footer"
 ```
 
 Or from a local checkout:

@@ -23,13 +23,13 @@ function contextWith(approval) {
   return { get: (name) => (name === 'approval' ? approval : undefined) }
 }
 
-/** A start request carrying one delegating session. */
+/** A start request carrying one delegating session, as DSH 0.3 shapes it. */
 function request(session = { id: 'ses_parent' }) {
   return {
     prompt: [{ type: 'text', text: 'hi' }],
     cwd: process.cwd(),
     signal: new AbortController().signal,
-    agent: { id: 'lead', session },
+    parent: { id: 'lead', session },
   }
 }
 
@@ -39,10 +39,16 @@ test('the known session policies and sources stay closed vocabularies', () => {
   assert.equal(DEFAULT_SESSION_POLICY, 'ask')
 })
 
-test('the delegating session is read from the request agent', () => {
+test('the delegating session is read from the request parent', () => {
   const session = { id: 'ses_1' }
-  assert.equal(sessionOf(request(session)), session)
+  assert.equal(sessionOf(request(session)), session, 'DSH 0.3 carries the spawning Agent as parent')
+  assert.equal(sessionOf({ agent: { session } }), session, 'the older agent seam is still read')
   assert.equal(sessionOf({ session }), session, 'a bare session is accepted')
+  assert.equal(
+    sessionOf({ parent: { session: { id: 'parent' } }, agent: { session: { id: 'agent' } } })?.id,
+    'parent',
+    'parent wins over the legacy agent seam',
+  )
   assert.equal(sessionOf({}), undefined)
   assert.equal(sessionOf(undefined), undefined)
 })
@@ -67,7 +73,7 @@ test('no override falls back to the approval service default', () => {
 
 test('a missing session still reads the configured default', () => {
   const ctx = contextWith({ overrideOf: () => 'never', config: { policy: 'ask' } })
-  assert.deepEqual(resolveSessionPolicy(ctx, { ...request(), agent: undefined }), {
+  assert.deepEqual(resolveSessionPolicy(ctx, { ...request(), parent: undefined }), {
     policy: 'ask',
     source: 'default',
   })

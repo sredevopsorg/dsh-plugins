@@ -1,6 +1,6 @@
 {
   "name": "@sredevopsorg/dsh-agent-opencode",
-  "version": "0.4.0",
+  "version": "0.5.0",
   "description": "OpenCode agent preset: every task is delegated to the OpenCode CLI through the `subagent_opencode` tool, because the agent holds no file or shell tools of its own. It binds the `opencode-preset` provider so it never collides with `@sredevopsorg/dsh-subagent-opencode`, and a host watcher answers output-token-limit cutoffs with `continue`. A Web settings page edits the watcher without touching YAML.",
   "license": "MIT",
   "repository": {
@@ -50,7 +50,7 @@
     "delegation"
   ],
   "engines": {
-    "dsh": "^0.2.1-rc.2"
+    "dsh": "^0.3.0-rc.1"
   },
   "dsh": {
     "manifestVersion": 1,

@@ -103,7 +103,12 @@ export function registerSettingsRoute(ctx) {
  * @returns {() => void} release for this reference.
  */
 function acquireRoute(scope) {
-  const root = scope.root ?? scope
+  // Cordis 4.2.0 removed the `root` accessor: reading `scope.root` throws
+  // instead of yielding the root context (DSH upgrade guide
+  // v0.2.2-rc.2/cordis-root-and-intercept-metadata). `Context.root` is the
+  // globally registered symbol `cordis.root`, so a plain-JavaScript plugin can
+  // reach the same context without importing cordis.
+  const root = scope[Symbol.for('cordis.root')] ?? scope
   const webServer = scope.webServer
   let state = routes.get(webServer)
   if (state === undefined) {

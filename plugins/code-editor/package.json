@@ -1,6 +1,6 @@
 {
   "name": "@sredevopsorg/dsh-code-editor",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "Workspace code editor for the DSH Web GUI right sidebar: browse directories, edit UTF-8 files, save with sandbox and conflict protection.",
   "license": "MIT",
   "repository": {
@@ -43,7 +43,7 @@
     "web"
   ],
   "engines": {
-    "dsh": "^0.2.1-rc.2"
+    "dsh": "^0.3.0-rc.1"
   },
   "dsh": {
     "manifestVersion": 1,
